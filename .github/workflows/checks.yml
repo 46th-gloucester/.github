@@ -1,0 +1,52 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check GitHub Actions workflows
+        run: |
+          curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o actionlint.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz" | sha256sum --check
+          tar -xzf actionlint.tar.gz actionlint
+          ./actionlint
+      - name: Substitute GitHub and Wrangler commands
+        run: |
+          mkdir "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin"
+          printf '%s\n' '#!/bin/bash' 'echo "${MAIN_SHA:-$GITHUB_SHA}"' > gh
+          printf '%s\n' '#!/bin/bash' 'echo "$*" >> "$RUNNER_TEMP/deployments"' > npx
+          chmod +x gh npx
+          echo "$PWD" >> "$GITHUB_PATH"
+          echo "CLOUDFLARE_ACCOUNT_ID=test" >> "$GITHUB_ENV"
+          echo "CLOUDFLARE_API_TOKEN=test" >> "$GITHUB_ENV"
+      - name: Publish with default settings
+        uses: ./actions/deploy-cloudflare
+      - name: Publish with dashboard variables preserved
+        uses: ./actions/deploy-cloudflare
+        with:
+          keep-vars: 'true'
+      - name: Skip an outdated commit
+        uses: ./actions/deploy-cloudflare
+        env:
+          MAIN_SHA: newer
+      - name: Check publishing commands
+        run: |
+          printf '%s\n' '--no-install wrangler deploy' '--no-install wrangler deploy --keep-vars' | diff - "$RUNNER_TEMP/deployments"
