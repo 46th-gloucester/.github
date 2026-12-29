@@ -1,4 +1,4 @@
-name: Test
+name: Test Worker
 description: Run Python and JavaScript tests and verify the Worker locally.
 runs:
   using: composite

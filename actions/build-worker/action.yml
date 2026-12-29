@@ -1,4 +1,4 @@
-name: Build
+name: Build Worker
 description: Build assets and install Python dependencies for the Worker.
 runs:
   using: composite
