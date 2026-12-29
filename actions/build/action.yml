@@ -1,0 +1,9 @@
+name: Build
+description: Build assets and install Python dependencies for the Worker.
+runs:
+  using: composite
+  steps:
+    - run: npm run build
+      shell: bash
+    - run: uv run --locked pywrangler sync
+      shell: bash
