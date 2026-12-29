@@ -1,17 +1,15 @@
-name: Build and test
-description: Build assets, run Python and JavaScript tests, and verify the Worker locally.
+name: Test Worker
+description: Run Python and JavaScript tests and verify the Worker locally.
 runs:
   using: composite
   steps:
-    - run: npm run build
-      shell: bash
     - run: uv run --locked playwright install --only-shell chromium
       shell: bash
     - run: uv run --locked python -m unittest discover -b -s tests
       shell: bash
     - run: node --test tests/*.test.cjs
       shell: bash
-    - run: uv run --locked pywrangler deploy --dry-run
+    - run: npx --no-install wrangler deploy --dry-run
       shell: bash
     - run: node --test tests/*.integration.cjs
       shell: bash
