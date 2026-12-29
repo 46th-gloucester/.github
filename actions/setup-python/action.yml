@@ -1,0 +1,9 @@
+name: Set up Python
+description: Install uv and select Python 3.13 for uv commands.
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "0.13.4"
+        python-version: "3.13"

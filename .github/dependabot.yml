@@ -4,6 +4,7 @@ updates:
     directories:
       - "/"
       - "/actions/setup-node"
+      - "/actions/setup-python"
     schedule:
       interval: "daily"
       time: "05:00"
