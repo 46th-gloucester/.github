@@ -31,8 +31,14 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/bin"
           cd "$RUNNER_TEMP/bin"
-          printf '%s\n' '#!/bin/bash' 'echo "${MAIN_SHA:-$GITHUB_SHA}"' > gh
-          printf '%s\n' '#!/bin/bash' 'echo "$*" >> "$RUNNER_TEMP/deployments"' > npx
+          cat > gh <<'EOF'
+          #!/bin/bash
+          echo "${MAIN_SHA:-$GITHUB_SHA}"
+          EOF
+          cat > npx <<'EOF'
+          #!/bin/bash
+          echo "$*" >> "$RUNNER_TEMP/deployments"
+          EOF
           chmod +x gh npx
           echo "$PWD" >> "$GITHUB_PATH"
           echo "CLOUDFLARE_ACCOUNT_ID=test" >> "$GITHUB_ENV"
