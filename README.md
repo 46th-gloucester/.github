@@ -1,3 +1,3 @@
-# 46th Gloucester Scout Group
+# 46th Gloucester GitHub Actions
 
-Shared GitHub Actions for the group's repositories.
+Shared workflows and actions for the group's repositories.
