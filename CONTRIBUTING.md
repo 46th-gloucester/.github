@@ -1,18 +1,47 @@
 # Contributing to 46th Gloucester Scout Group
+Contributions to 46th Gloucester Scout Group's projects are welcome!
 
-Open an issue in the relevant repository to report a bug or suggest an improvement. For bugs, include steps to reproduce the problem and what you expected to happen.
+Our website helps families find a section and get in touch. The Volunteer Hub helps volunteers find useful links and upload event photos to Google Drive.
 
-Keep group photographs, private records and credentials out of public repositories, issues and pull requests. Use synthetic data and placeholder images in tests, previews and screenshots.
+## How to Contribute
+There are several ways to contribute to our projects.
 
-## Pull requests
+- **Report bugs** by opening an issue and describing the problem you encountered
+- **Fix bugs** by submitting a pull request with a proposed fix
+- **Request features** by suggesting a new feature or improvement in an issue
+- **Improve documentation** by submitting a pull request with your changes
 
-1. Fork the repository if you do not have write access, then create a branch from `main` for one focused change.
-2. Add or update tests for changes in behaviour. Follow the project's `SETUP.md` where available. For interface changes, check mobile and desktop layouts and try navigating with a keyboard.
-3. Commit and push your changes, then open a pull request against `main`.
-4. Resolve review conversations and wait for all required checks to pass before merging.
+Keep group photographs, private records and credentials out of public repositories, including issues and pull requests. Use placeholders in previews and screenshots.
 
-Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for pull request titles. Examples include `fix: correct the Cubs meeting time` and `ci: update Node.js`.
+## Submitting a Pull Request
+- Fork the repository if you do not have write access
+- Create a new branch from `main` for one independent change
+- Make your changes and write tests if applicable
+- Commit and push your branch
+- Submit a pull request to the `main` branch of the original repository
+
+### Pull Request Title Convention
+Pull request titles must follow the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/). Use the format `<type>: <description>`, for example `fix: correct the Cubs meeting time`.
+
+Choose the type that best describes your change.
+
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code (white-space, formatting, etc.)
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `test`: Adding missing tests or correcting existing tests
+- `chore`: Changes to the build process or auxiliary tools and libraries such as documentation generation
+- `ci`: Changes to GitHub Actions workflows or configuration
+
+## Testing Guidelines
+To ensure that changes work as expected, follow the testing instructions in the project's `SETUP.md` where available.
+
+- Write tests for all new features or bug fixes
+- Use the Python `unittest` framework and the Node.js test runner for the Volunteer Hub
+- Check visible changes on mobile and desktop and try navigating with a keyboard
+- Ensure all tests pass before submitting a pull request
+- Resolve review conversations and wait for the required GitHub checks to pass before merging
 
 ## License
-
-By contributing code or documentation, you agree to license it under the terms in the repository's `LICENSE` file. Photographs, branding and third-party assets retain their respective rights and licences.
+By contributing code or documentation, you agree that your contributions will be licensed under the MIT License. Photographs, Scouts branding and third-party assets retain their respective rights and licences.
