@@ -6,7 +6,8 @@ Our projects help families get involved in Scouting and support volunteers in ru
 ## How to Contribute
 There are several ways to contribute to our projects.
 
-- **Report bugs** by opening an issue and describing the problem you encountered
+- **Report security vulnerabilities** [privately through GitHub](SECURITY.md)
+- **Report other bugs** by opening an issue and describing the problem you encountered
 - **Fix bugs** by submitting a pull request with a proposed fix
 - **Request features** by suggesting a new feature or improvement in an issue
 - **Improve documentation** by submitting a pull request with your changes
