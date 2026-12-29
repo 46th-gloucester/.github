@@ -9,7 +9,7 @@ on:
 
 jobs:
   title:
-    name: ${{ github.repository == '46th-gloucester/.github' && 'Lint Pull Request Title' || 'Pull Request Title' }}
+    name: Pull Request Title
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
@@ -20,7 +20,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
   workflows:
-    name: ${{ github.repository == '46th-gloucester/.github' && 'Verify' || 'GitHub Actions' }}
+    name: GitHub Actions
     if: github.event.action != 'edited'
     concurrency:
       group: lint-workflows-${{ github.event.pull_request.number || github.run_id }}

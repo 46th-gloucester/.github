@@ -1,4 +1,5 @@
 paths:
   .github/workflows/lint.yml:
+    # actionlint 1.7.12 does not recognise job.workflow_sha yet.
     ignore:
       - '^property "workflow_sha" is not defined in object type'
