@@ -1,7 +1,7 @@
 # Contributing to 46th Gloucester Scout Group
 Contributions to 46th Gloucester Scout Group's projects are welcome!
 
-Our website helps families find a section and get in touch. The Volunteer Hub helps volunteers find useful links and upload event photos to Google Drive.
+Our projects help families get involved in Scouting and support volunteers in running the group.
 
 ## How to Contribute
 There are several ways to contribute to our projects.
